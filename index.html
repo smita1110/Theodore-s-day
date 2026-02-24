@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Private Birthday Surprise 💙💚</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="screen-1" class="screen active glass">
+      <p class="private-note">🔒 Private page made with love</p>
+      <h1>I heard it's your birthday today? Is it?</h1>
+      <div class="btn-row">
+        <button id="yes-btn" class="btn">Yes</button>
+        <button id="no-btn" class="btn secondary">No</button>
+      </div>
+    </section>
+
+    <section id="screen-2" class="screen glass">
+      <div class="banner" aria-label="Birthday banner"></div>
+
+      <div id="fairy-line" class="fairy-line" aria-label="Fairy lights"></div>
+      <button id="light-btn" class="btn">Switch it on ✨</button>
+
+      <div id="balloon-zone" class="balloon-zone"></div>
+
+      <button id="burst-btn" class="btn hidden">Burst all the balloons 🎈</button>
+
+      <div id="messages" class="messages hidden"></div>
+      <button id="next-screen-btn" class="btn hidden">Next surprise ➜</button>
+    </section>
+
+    <section id="screen-3" class="screen glass">
+      <h2>Radha Krishna Blessings for Your New Year of Life</h2>
+      <img
+        class="rk-image"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Radha_Krishna.jpg/640px-Radha_Krishna.jpg"
+        alt="Radha Krishna"
+      />
+
+      <div class="diya-wrap">
+        <div id="diya" class="diya" aria-label="Diya near divine feet">
+          <div id="flame" class="flame"></div>
+        </div>
+      </div>
+
+      <button id="diya-btn" class="btn">Lit up this diya and make a wish with closed eyes 🪔</button>
+      <button id="sure-btn" class="btn hidden">You sure for the surprise?</button>
+
+      <article id="love-letter" class="love-letter hidden">
+        <h3>My Love Letter To You 💌</h3>
+        <p>
+          Happy Birthday, my love. You are my peace, my laughter, and my favourite prayer.
+          May Krishna keep you smiling, growing, and glowing in every phase of life.
+          Thank you for being the gentlest part of my world.
+          I love you endlessly — today, tomorrow, and always. 💙
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

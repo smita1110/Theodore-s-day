@@ -1,0 +1,196 @@
+:root {
+  --peacock-1: #0f615a;
+  --peacock-2: #0f8c7e;
+  --peacock-3: #1369a8;
+  --peacock-4: #1e2c7a;
+  --gold: #f3c969;
+  --pink: #ffd9e8;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(243, 201, 105, 0.32), transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(255, 217, 232, 0.24), transparent 38%),
+    linear-gradient(130deg, var(--peacock-1), var(--peacock-2), var(--peacock-3), var(--peacock-4));
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.app { width: min(1000px, 96vw); }
+
+.screen { display: none; text-align: center; }
+.screen.active { display: block; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  backdrop-filter: blur(8px);
+  padding: 24px 18px 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.private-note { opacity: 0.9; letter-spacing: 0.06em; }
+h1 { margin-top: 10px; }
+
+.btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #2a1852;
+  padding: 10px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn.secondary { background: #ffd6d6; }
+.btn.hidden, .hidden { display: none !important; }
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px auto 16px;
+}
+
+.strip {
+  width: 44px;
+  height: 56px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #1f1452;
+  font-weight: 700;
+  box-shadow: 0 8px 14px rgba(0,0,0,0.22);
+}
+
+.fairy-line {
+  min-height: 42px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.bulb {
+  width: 16px;
+  height: 24px;
+  border-radius: 8px 8px 10px 10px;
+  background: #5f6776;
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,0.2);
+}
+.fairy-line.on .bulb {
+  animation: twinkle 1.6s infinite;
+}
+@keyframes twinkle {
+  0%, 100% { filter: brightness(0.9); box-shadow: 0 0 8px rgba(255,255,255,0.1); }
+  50% { filter: brightness(1.5); box-shadow: 0 0 18px currentColor; }
+}
+
+.balloon-zone {
+  min-height: 280px;
+  position: relative;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.1);
+}
+
+.balloon {
+  position: absolute;
+  bottom: -140px;
+  width: 52px;
+  height: 68px;
+  border-radius: 50% 50% 45% 45%;
+  border: 2px solid rgba(255,255,255,0.6);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  color: #fff;
+  font-weight: 700;
+  animation: floatUp 2.6s forwards;
+}
+.balloon::after {
+  content: '';
+  width: 2px;
+  height: 44px;
+  background: rgba(255,255,255,0.75);
+  position: absolute;
+  left: 50%;
+  top: 100%;
+}
+.balloon.pop {
+  transform: scale(1.2);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+@keyframes floatUp {
+  to { transform: translateY(-190px); }
+}
+
+.messages {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+.message-card {
+  background: rgba(255,255,255,0.95);
+  color: #1c2356;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 0.92rem;
+}
+
+.rk-image {
+  width: min(440px, 92%);
+  border-radius: 16px;
+  border: 3px solid rgba(255,255,255,0.5);
+}
+.diya-wrap { margin: 10px 0 2px; display: flex; justify-content: center; }
+.diya {
+  width: 98px;
+  height: 44px;
+  border-radius: 0 0 50px 50px;
+  background: #b35a20;
+  position: relative;
+}
+.flame {
+  width: 18px;
+  height: 28px;
+  background: #ff8b2d;
+  border-radius: 50% 50% 50% 50%;
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  transform: translateX(-50%) scale(0);
+  box-shadow: 0 0 0 rgba(255, 189, 86, 0.1);
+  transition: all 0.5s ease;
+}
+.flame.on {
+  transform: translateX(-50%) scale(1);
+  box-shadow: 0 0 22px rgba(255, 189, 86, 0.9);
+}
+
+.love-letter {
+  margin-top: 16px;
+  background: rgba(255,255,255,0.93);
+  color: #341847;
+  border-radius: 14px;
+  padding: 14px;
+}
+.love-letter h3 {
+  margin: 6px 0 4px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+}
